@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Sleigh-stack/log-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/Sleigh-stack/log-triage/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-28%20passing-2dd4bf)](tests)
-[![Python](https://img.shields.io/badge/python-3.9%2B-4f8ef7)](https://www.python.org)
+[![Python](https://img.shields.io/badge/python-3.10%2B-4f8ef7)](https://www.python.org)
 [![Dependencies](https://img.shields.io/badge/runtime%20deps-none-38bdf8)](#design-notes)
 [![License](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 
@@ -34,13 +34,13 @@ Findings: 2 (CRITICAL 1, MEDIUM 1)
 
 [CRITICAL] Successful login after 6 failures from 203.0.113.9
   rule      success_after_failures
-  when      2026-12-08 10:00:01 → 10:00:30 (29s)
+  when      2026-12-08 10:00:01 -> 10:00:30 (29s)
   detail    'deploy' authenticated with password after 6 failures from the same address in
             30 minutes. Treat as suspected compromise until proven otherwise.
 
 [MEDIUM] 6 failed logins from 203.0.113.9
   rule      brute_force
-  when      2026-12-08 10:00:01 → 10:00:06 (5s)
+  when      2026-12-08 10:00:01 -> 10:00:06 (5s)
   detail    6 failures against 3 account(s) within 10 minutes.
 ```
 
@@ -48,7 +48,7 @@ Findings: 2 (CRITICAL 1, MEDIUM 1)
 
 | Rule | Detects | Severity |
 |---|---|---|
-| `brute_force` | Many failures from one address inside a sliding window | Medium → Critical with volume |
+| `brute_force` | Many failures from one address inside a sliding window | Medium -> Critical with volume |
 | `distributed_spray` | Many addresses, each staying under a per-address rate, against one account | High |
 | `success_after_failures` | A successful login from an address that was failing moments before | Critical |
 | `user_enumeration` | One address probing many account names | Medium |
@@ -72,7 +72,7 @@ you can see and change.
 pip install git+https://github.com/Sleigh-stack/log-triage.git
 ```
 
-Python 3.9+. No third-party packages.
+Python 3.10+. No third-party packages.
 
 ## Usage
 
@@ -98,7 +98,7 @@ Exit codes: `0` clean, `3` findings under the requested policy, `2` usage or inp
 
 ```mermaid
 flowchart LR
-  A["auth.log<br/>journald · stdin"] --> B["parsers.py<br/>syslog + ISO → Event"]
+  A["auth.log<br/>journald · stdin"] --> B["parsers.py<br/>syslog + ISO -> Event"]
   B --> C["models.py<br/>Event · Finding · Severity"]
   C --> D["rules.py<br/>5 pure rule functions"]
   D --> E["report.py<br/>text + JSON"]

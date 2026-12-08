@@ -7,7 +7,7 @@ name = "log-triage"
 version = "1.0.0"
 description = "Read SSH authentication logs and report credential attacks: brute force, password spray, enumeration and suspicious successes."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "Vedant", email = "email2vedantk@gmail.com" }]
 keywords = ["security", "logs", "ssh", "detection", "incident-response"]
@@ -18,7 +18,7 @@ classifiers = [
   "License :: OSI Approved :: MIT License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.12",
   "Topic :: Security",
   "Topic :: System :: Logging",

@@ -74,7 +74,7 @@ def render_report(
                     [
                         f"[{_SEVERITY_LABEL[finding.severity]}] {finding.title}",
                         f"  rule      {finding.rule}",
-                        f"  when      {stamp} → {finding.last_seen.strftime('%H:%M:%S')} "
+                        f"  when      {stamp} -> {finding.last_seen.strftime('%H:%M:%S')} "
                         f"({finding.duration_seconds:.0f}s)",
                         f"  detail    {finding.detail}",
                     ]
