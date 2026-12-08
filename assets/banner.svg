@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-label="log-triage">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080d12"/>
+      <stop offset="100%" stop-color="#121a22"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="70%" stop-color="#0ea5e9" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="240" fill="url(#bg)"/>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#64748b">
+    <text x="700" y="60">Dec  8 10:00:01 web01 sshd[100]: Failed password for root from 203.0.113.9</text>
+    <text x="700" y="82" fill="#7f8ea3">Dec  8 10:00:02 web01 sshd[101]: Failed password for root from 203.0.113.9</text>
+    <text x="700" y="104" fill="#94a3b8">Dec  8 10:00:03 web01 sshd[102]: Failed password for admin from 203.0.113.9</text>
+    <text x="700" y="126" fill="#7f8ea3">Dec  8 10:00:04 web01 sshd[103]: Failed password for root from 203.0.113.9</text>
+    <text x="700" y="148" fill="#64748b">Dec  8 10:00:05 web01 sshd[104]: Failed password for oracle from 203.0.113.9</text>
+    <text x="700" y="170" fill="#38bdf8">Dec  8 10:00:30 web01 sshd[110]: Accepted password for deploy from 203.0.113.9</text>
+  </g>
+  <rect x="676" y="46" width="3" height="132" fill="url(#edge)"/>
+  <text x="72" y="94" font-family="ui-monospace, 'Cascadia Code', Menlo, monospace" font-size="42" font-weight="600" fill="#eef4f8">log-triage</text>
+  <text x="74" y="130" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="17" fill="#93a3b4">Find credential attacks in SSH logs — without a SIEM</text>
+  <text x="74" y="158" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#5d6b7a">brute force · password spray · enumeration · off-hours access</text>
+</svg>

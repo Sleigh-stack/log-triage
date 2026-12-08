@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: pytest (${{ matrix.os }}, ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest
+      - name: Smoke test the CLI on a known-hostile log
+        shell: bash
+        run: |
+          cat > sample.log <<'EOF'
+          Dec  8 10:00:01 web01 sshd[100]: Failed password for root from 203.0.113.9 port 51001 ssh2
+          Dec  8 10:00:02 web01 sshd[101]: Failed password for root from 203.0.113.9 port 51002 ssh2
+          Dec  8 10:00:03 web01 sshd[102]: Failed password for admin from 203.0.113.9 port 51003 ssh2
+          Dec  8 10:00:04 web01 sshd[103]: Failed password for root from 203.0.113.9 port 51004 ssh2
+          Dec  8 10:00:05 web01 sshd[104]: Failed password for oracle from 203.0.113.9 port 51005 ssh2
+          Dec  8 10:00:06 web01 sshd[105]: Failed password for root from 203.0.113.9 port 51006 ssh2
+          EOF
+          python -m logtriage sample.log --reference 2026-12-10T12:00:00+00:00
+          python -m logtriage sample.log --json --fail-on any --reference 2026-12-10T12:00:00+00:00 > /dev/null || test $? -eq 3
